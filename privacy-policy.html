@@ -62,6 +62,7 @@
       <li><strong>Orders &amp; Payment References:</strong> We store your ordered items, Jain/no-onion-garlic/fasting preparation notes, delivery status, payment method (Cash on Delivery or direct restaurant UPI), and any UPI transaction reference (UTR) you submit for kitchen verification. We <strong>never</strong> collect card numbers, bank passwords, or UPI PINs.</li>
       <li><strong>Reviews &amp; Ratings:</strong> If you submit a dish review, we store your rating, comment, dietary accuracy report, taste notes (spice, richness, portion), and display name.</li>
       <li><strong>Restaurant Partner Information:</strong> Partner kitchens provide business name, address, phone/WhatsApp number, operating areas, menu details, dietary declarations, and optional UPI ID/account holder name.</li>
+      <li><strong>Optional Menu Scan Uploads (Partner Kitchens Only):</strong> When a partner kitchen chooses to upload a menu photo or PDF for automatic extraction, the file is sent over encrypted HTTPS through our Cloudflare Worker proxy to the Google Gemini API solely to extract draft dish names, prices, and categories. Uploaded scan files are processed transiently and are not stored on our servers. Excel/CSV imports are parsed locally on the device.</li>
       <li><strong>Crash &amp; Diagnostics Data:</strong> We use <strong>Firebase Crashlytics</strong> to automatically collect non-personal crash reports, device model, Android version, and app version solely to diagnose bugs and improve app stability.</li>
     </ul>
 
@@ -79,6 +80,7 @@
     <ul>
       <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore database, and Crashlytics)</li>
       <li><strong>Google Play Services</strong> (Google Sign-In and optional Phone Number Hint picker)</li>
+      <li><strong>Cloudflare Workers &amp; Google Gemini API</strong> (used only when a partner kitchen runs optional photo/PDF menu scanning)</li>
       <li><strong>External Apps You Choose to Open:</strong> Tapping WhatsApp, Phone, or a UPI app opens that third-party app directly on your device. Any messages or payments you send there are governed by that provider's terms and privacy policy.</li>
     </ul>
 
